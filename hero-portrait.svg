@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 620" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">Abstract portfolio illustration</title>
+  <desc id="heroDesc">A modern abstract illustration with charts, cards, and a profile silhouette.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#dceef2"/>
+      <stop offset="100%" stop-color="#f8f1dd"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef3f8"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="620" rx="42" fill="url(#bg)"/>
+  <circle cx="130" cy="115" r="62" fill="#1f7a8c" opacity=".18"/>
+  <circle cx="600" cy="88" r="34" fill="#d9a44f" opacity=".35"/>
+  <rect x="64" y="84" width="262" height="158" rx="26" fill="url(#card)" stroke="#d7e3eb"/>
+  <rect x="92" y="114" width="118" height="12" rx="6" fill="#1f7a8c" opacity=".7"/>
+  <rect x="92" y="142" width="188" height="12" rx="6" fill="#5d7187" opacity=".3"/>
+  <rect x="92" y="170" width="166" height="12" rx="6" fill="#5d7187" opacity=".3"/>
+  <rect x="92" y="198" width="88" height="24" rx="12" fill="#d9a44f" opacity=".7"/>
+  <rect x="390" y="88" width="248" height="206" rx="32" fill="#14324f"/>
+  <path d="M438 236c16-74 54-113 108-113s92 39 108 113" fill="none" stroke="#f9cb69" stroke-linecap="round" stroke-width="16"/>
+  <circle cx="548" cy="162" r="58" fill="#f7fbff"/>
+  <rect x="456" y="300" width="170" height="18" rx="9" fill="#ffffff" opacity=".85"/>
+  <rect x="456" y="332" width="122" height="18" rx="9" fill="#ffffff" opacity=".45"/>
+  <rect x="98" y="302" width="254" height="220" rx="30" fill="#ffffff" stroke="#d7e3eb"/>
+  <path d="M136 452c38-82 84-120 138-114 34 3 68 28 104 74" fill="none" stroke="#1f7a8c" stroke-linecap="round" stroke-width="16"/>
+  <circle cx="154" cy="412" r="18" fill="#d9a44f"/>
+  <circle cx="276" cy="356" r="18" fill="#1f7a8c"/>
+  <circle cx="340" cy="408" r="18" fill="#19324d"/>
+  <rect x="384" y="356" width="212" height="134" rx="26" fill="#ffffff" stroke="#d7e3eb"/>
+  <rect x="418" y="396" width="58" height="58" rx="12" fill="#1f7a8c" opacity=".18"/>
+  <rect x="494" y="396" width="58" height="58" rx="12" fill="#d9a44f" opacity=".25"/>
+  <rect x="418" y="474" width="134" height="12" rx="6" fill="#5d7187" opacity=".25"/>
+</svg>

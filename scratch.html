@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scratch Page | Desert Stargazing Notes</title>
+  <link rel="stylesheet" href="styles/scratch.css">
+</head>
+<body id="top">
+  <div class="page-shell">
+    <div class="top-nav">
+      <div>
+        <strong>Desert Stargazing Notes</strong>
+      </div>
+      <div class="top-nav-links">
+        <a href="index.html">Professional Home</a>
+        <a href="resume.html">Resume</a>
+        <a href="projects.html">Projects</a>
+        <a href="app.html">Mini App</a>
+        <a href="expertise.html">Leadership Page</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="hero-copy">
+        <p>Scratch page topic: a hobby page about why stargazing turns an ordinary evening into an intentional adventure.</p>
+        <h1>How I would design a perfect night under the stars.</h1>
+        <p>This page is fully custom and does not use Bootstrap. I built it from a blank HTML file and styled it with a separate stylesheet to create a warmer, more atmospheric look than the professional pages. The goal is to make the page feel like field notes for someone who loves quiet landscapes, constellations, and the process of planning a good observing session.</p>
+        <a class="jump-link" href="#tableau-section">Jump to the live Tableau weather view</a>
+        <div class="badge-row">
+          <div class="sky-badge">Custom CSS only</div>
+          <div class="sky-badge">On-page anchors</div>
+          <div class="sky-badge">Interactive embeds</div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="assets/stargazing-scene.svg" alt="A stylized night sky over desert hills with a telescope">
+      </div>
+    </div>
+
+    <div class="story-panel">
+      <div class="two-column">
+        <div class="detail-box">
+          <h2>My ideal observing routine</h2>
+          <p>Planning a stargazing night is part science and part ritual. I like building the evening in stages so I can stay present once the sky gets dark.</p>
+          <ol>
+            <li>Pick the purpose of the night.
+              <ul>
+                <li>Deep calm and quiet after a busy week</li>
+                <li>Trying to identify a new constellation or planet</li>
+                <li>Practicing low-light photography or sketching</li>
+              </ul>
+            </li>
+            <li>Check the conditions and moon phase.</li>
+            <li>Pack light, but pack intentionally.</li>
+            <li>Leave enough time to let my eyes adjust to the dark.</li>
+          </ol>
+        </div>
+        <div class="detail-box">
+          <h2>One image that captures the mood</h2>
+          <p>The image on this page is not part of any Bootstrap theme. It is a custom local asset that helps define the identity of the scratch page and makes the layout feel more personal.</p>
+          <img class="story-photo" src="assets/stargazing-scene.svg" alt="Custom illustrated stargazing scene">
+        </div>
+      </div>
+    </div>
+
+    <div class="story-panel">
+      <div class="two-column">
+        <div class="detail-box">
+          <h2>Why I enjoy this hobby</h2>
+          <p>Stargazing rewards patience. It asks you to slow down, look carefully, and notice small changes. I like that it turns the sky into something active instead of something decorative. Even a short night outside can feel memorable when I notice how the wind changes, which stars appear first, and how quickly a place becomes quiet after dark.</p>
+          <p><a href="#video-section">Skip down to the embedded YouTube video</a> if you want a quick visual reminder of how dramatic space imagery can be.</p>
+        </div>
+        <div class="detail-box">
+          <h2>What I usually bring</h2>
+          <ul>
+            <li>A blanket or camp chair</li>
+            <li>A red-light flashlight</li>
+            <li>Binoculars or a small telescope</li>
+            <li>A notebook for quick observations</li>
+            <li>A warm layer, even if the day was hot</li>
+          </ul>
+          <p>The best sessions are the ones where the setup is simple enough that I can focus on the sky instead of the gear.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tableau-panel" id="tableau-section">
+      <h2>Interactive Tableau graph</h2>
+      <p>Weather matters for stargazing, so an interactive data view makes sense here. This Tableau embed is live and interactive rather than just a static image.</p>
+      <div class="iframe-wrap">
+        <iframe
+          class="tableau-frame"
+          src="https://public.tableau.com/views/RegionalSampleWorkbook/Storms?:showVizHome=no"
+          title="Interactive Tableau visualization about storms"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p><a href="#top" class="return-link">Back to the top of the page</a></p>
+    </div>
+
+    <div class="video-panel" id="video-section">
+      <h2>Embedded YouTube video</h2>
+      <p>This embedded YouTube video fits the theme because it turns space imagery into a guided visual tour. It uses a public YouTube video from the HubbleWebbESA channel, and it may not display the same way from a purely local file preview, but it will work once the site is hosted online.</p>
+      <div class="iframe-wrap">
+        <iframe
+          class="youtube-frame"
+          src="https://www.youtube.com/embed/FWXqDz1fn2A"
+          title="YouTube video tour of the Serpens Nebula"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <div class="footer-panel">
+      <h2>Where to go next</h2>
+      <p>The professional side of the site is still only one click away, and the separate mini app adds a creative interactive piece for the project rubric.</p>
+      <p>
+        <a href="index.html" class="return-link">Return to the professional home page</a><br>
+        <a href="app.html" class="return-link">Open the Stargazing Session mini app</a><br>
+        <a href="expertise.html" class="return-link">Open the leadership and service page</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sky Session Studio</title>
+  <style>
+    :root {
+      --bg: #08192f;
+      --panel: rgba(10, 26, 49, 0.85);
+      --panel-soft: rgba(16, 40, 73, 0.88);
+      --text: #edf4ff;
+      --muted: #b6c9e3;
+      --accent: #f7c96b;
+      --accent-2: #73c2fb;
+      --success: #7ce0b8;
+      --danger: #ff857f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, rgba(115, 194, 251, 0.18), transparent 24%),
+        linear-gradient(180deg, #030c17 0%, #08192f 45%, #102540 100%);
+      color: var(--text);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .app-shell {
+      margin: 0 auto;
+      max-width: 1150px;
+      padding: 24px;
+    }
+
+    .top-bar,
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.26);
+    }
+
+    .top-bar {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding: 18px 22px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      color: #fff3c4;
+      margin-top: 0;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .intro {
+      margin-bottom: 26px;
+    }
+
+    .controls {
+      display: grid;
+      gap: 18px;
+    }
+
+    label {
+      color: #fff8e1;
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    input[type="range"],
+    select,
+    textarea {
+      width: 100%;
+    }
+
+    select,
+    textarea {
+      background: var(--panel-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      color: var(--text);
+      padding: 12px;
+    }
+
+    .checkbox-row,
+    .stat-row,
+    .button-row,
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .chip {
+      align-items: center;
+      background: var(--panel-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      color: #fff5d4;
+      display: inline-flex;
+      gap: 8px;
+      padding: 10px 14px;
+    }
+
+    .button-row button,
+    .button-row a {
+      background: var(--accent);
+      border: none;
+      border-radius: 999px;
+      color: #08192f;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 12px 18px;
+      text-decoration: none;
+    }
+
+    .button-row button.secondary {
+      background: transparent;
+      border: 1px solid rgba(247, 201, 107, 0.5);
+      color: var(--accent);
+    }
+
+    .report {
+      background: linear-gradient(180deg, rgba(16, 40, 73, 0.92), rgba(10, 26, 49, 0.92));
+      border-radius: 20px;
+      min-height: 240px;
+      padding: 20px;
+    }
+
+    .report h3 {
+      margin-top: 0;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      flex: 1 1 120px;
+      padding: 16px;
+    }
+
+    .stat-card strong {
+      color: #fff8d5;
+      display: block;
+      font-size: 1.7rem;
+    }
+
+    .event-log {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .event {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid var(--accent-2);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .event.good {
+      border-left-color: var(--success);
+    }
+
+    .event.bad {
+      border-left-color: var(--danger);
+    }
+
+    .note-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-bar">
+      <strong>Sky Session Studio</strong>
+      <div class="button-row">
+        <a href="scratch.html">Back to Scratch Page</a>
+        <a href="index.html">Professional Home</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="intro">
+          <p>Interactive mini app</p>
+          <h1>Plan a stargazing session, then simulate how the night unfolds.</h1>
+          <p>This single-page app uses one HTML file with inline styles and script. Choose your conditions, set your goal, and generate a custom observing plan with a short event simulation.</p>
+        </div>
+
+        <div class="controls">
+          <div>
+            <label for="clarity">Sky clarity: <span id="clarityValue">72</span>%</label>
+            <input id="clarity" type="range" min="20" max="100" value="72">
+          </div>
+
+          <div>
+            <label for="timeWindow">Time available</label>
+            <select id="timeWindow">
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="90">90 minutes</option>
+              <option value="120">2 hours</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="goal">Main goal for the night</label>
+            <select id="goal">
+              <option value="relax">Relax and unwind</option>
+              <option value="learn" selected>Learn the sky</option>
+              <option value="photo">Try astrophotography</option>
+              <option value="journal">Write observation notes</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Gear checklist</label>
+            <div class="checkbox-row">
+              <label class="chip"><input type="checkbox" value="Binoculars" checked> Binoculars</label>
+              <label class="chip"><input type="checkbox" value="Tripod"> Tripod</label>
+              <label class="chip"><input type="checkbox" value="Blanket" checked> Blanket</label>
+              <label class="chip"><input type="checkbox" value="Field Notebook" checked> Field Notebook</label>
+              <label class="chip"><input type="checkbox" value="Hot Drink"> Hot Drink</label>
+            </div>
+          </div>
+
+          <div>
+            <label for="notes">Personal note or location idea</label>
+            <textarea id="notes" rows="4" placeholder="Example: Quiet overlook outside town, facing east, hoping to spot Jupiter."></textarea>
+          </div>
+
+          <div class="button-row">
+            <button id="generateButton" type="button">Build My Session</button>
+            <button id="simulateButton" class="secondary" type="button">Simulate the Night</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="report" id="report">
+          <h3>Your custom sky session will appear here.</h3>
+          <p>Use the controls on the left, then build a plan. The app will generate a sky score, recommended focus, gear callout, and a short checklist tailored to your choices.</p>
+        </div>
+
+        <div class="stat-row" id="statsRow" style="margin-top: 20px;">
+          <div class="stat-card">
+            <strong id="scoreStat">--</strong>
+            <span>Sky score</span>
+          </div>
+          <div class="stat-card">
+            <strong id="focusStat">--</strong>
+            <span>Session focus</span>
+          </div>
+          <div class="stat-card">
+            <strong id="moodStat">--</strong>
+            <span>Night mood</span>
+          </div>
+        </div>
+
+        <div class="event-log" id="eventLog"></div>
+        <p class="footer-note">Tip: after you personalize the rest of the site, you can also tweak this app's text, colors, and theme so it feels even more like your own work.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const clarityInput = document.getElementById("clarity");
+    const clarityValue = document.getElementById("clarityValue");
+    const timeWindow = document.getElementById("timeWindow");
+    const goal = document.getElementById("goal");
+    const notes = document.getElementById("notes");
+    const report = document.getElementById("report");
+    const eventLog = document.getElementById("eventLog");
+    const scoreStat = document.getElementById("scoreStat");
+    const focusStat = document.getElementById("focusStat");
+    const moodStat = document.getElementById("moodStat");
+
+    const focusDescriptions = {
+      relax: "Slow down, stay warm, and pick one beautiful thing to track for the whole session.",
+      learn: "Identify a few anchor stars first, then use them to find something new.",
+      photo: "Keep the setup simple and aim for one strong image instead of chasing too many targets.",
+      journal: "Treat the night like field research and write down what changes as the sky deepens."
+    };
+
+    const focusLabels = {
+      relax: "Reset",
+      learn: "Explore",
+      photo: "Capture",
+      journal: "Reflect"
+    };
+
+    const moods = [
+      "Quiet and reflective",
+      "Curious and observant",
+      "Calm with a little wonder",
+      "Focused and adventurous",
+      "Peaceful and cinematic"
+    ];
+
+    const positiveEvents = [
+      "A gap in the clouds opens right where you were looking.",
+      "Your eyes fully adjust and the sky suddenly feels much deeper.",
+      "You spot a bright object earlier than expected and can follow it clearly.",
+      "A quick note in your journal turns into a detail you want to remember later."
+    ];
+
+    const mixedEvents = [
+      "A breeze picks up, so the blanket matters more than you expected.",
+      "You lose your target for a minute, then find it again with more patience.",
+      "The setup takes longer than planned, but the slower pace helps you notice more."
+    ];
+
+    const challengingEvents = [
+      "Thin clouds drift through and lower the contrast for a while.",
+      "Nearby lights make it harder to stay dark-adapted.",
+      "You realize one piece of gear is less helpful than you thought tonight."
+    ];
+
+    clarityInput.addEventListener("input", () => {
+      clarityValue.textContent = clarityInput.value;
+    });
+
+    function getSelectedGear() {
+      return Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map((item) => item.value);
+    }
+
+    function buildSession() {
+      const clarity = Number(clarityInput.value);
+      const minutes = Number(timeWindow.value);
+      const selectedGoal = goal.value;
+      const selectedGear = getSelectedGear();
+      const gearText = selectedGear.length ? selectedGear.join(", ") : "minimal gear only";
+      const score = Math.max(35, Math.min(98, Math.round(clarity * 0.7 + minutes * 0.18 + selectedGear.length * 3)));
+      const mood = moods[Math.floor((clarity + minutes + selectedGear.length) % moods.length)];
+      const target = selectedGoal === "photo"
+        ? "a bright target with a clean horizon"
+        : selectedGoal === "journal"
+          ? "subtle changes in light, temperature, and sound"
+          : selectedGoal === "relax"
+            ? "one constellation and the overall atmosphere"
+            : "two familiar stars plus one new object";
+
+      scoreStat.textContent = score;
+      focusStat.textContent = focusLabels[selectedGoal];
+      moodStat.textContent = mood;
+
+      report.innerHTML = `
+        <h3>Session blueprint</h3>
+        <p><strong>Sky score:</strong> ${score}/100</p>
+        <p><strong>Recommended focus:</strong> ${focusDescriptions[selectedGoal]}</p>
+        <p><strong>Best target for tonight:</strong> Start with ${target}.</p>
+        <p><strong>Pack list:</strong> ${gearText}.</p>
+        <p><strong>Time plan:</strong> Spend the first ${Math.max(10, Math.round(minutes * 0.2))} minutes settling in, then shift into observation mode.</p>
+        <h3>Personal note</h3>
+        <p>${notes.value.trim() ? notes.value.trim() : "No note added yet. Try adding a location idea or a specific thing you want to see."}</p>
+      `;
+
+      eventLog.innerHTML = "";
+    }
+
+    function simulateNight() {
+      const clarity = Number(clarityInput.value);
+      const selectedGoal = goal.value;
+      const selectedGear = getSelectedGear();
+      const entries = [];
+
+      for (let i = 0; i < 4; i += 1) {
+        const roll = Math.random() * 100 + clarity * 0.15 + selectedGear.length * 2;
+
+        if (roll > 92) {
+          entries.push({ type: "good", text: positiveEvents[Math.floor(Math.random() * positiveEvents.length)] });
+        } else if (roll > 62) {
+          entries.push({ type: "", text: mixedEvents[Math.floor(Math.random() * mixedEvents.length)] });
+        } else {
+          entries.push({ type: "bad", text: challengingEvents[Math.floor(Math.random() * challengingEvents.length)] });
+        }
+      }
+
+      const closingLine = selectedGoal === "learn"
+        ? "You end the session knowing the sky a little better than when you started."
+        : selectedGoal === "photo"
+          ? "You leave with a clearer sense of what setup is worth bringing next time."
+          : selectedGoal === "journal"
+            ? "Your notes become the most valuable part of the night."
+            : "The best part of the session is how much calmer you feel by the end.";
+
+      eventLog.innerHTML = entries.map((entry, index) => `
+        <div class="event ${entry.type}">
+          <strong>Moment ${index + 1}:</strong> ${entry.text}
+        </div>
+      `).join("") + `
+        <div class="event good">
+          <strong>Wrap-up:</strong> ${closingLine}
+        </div>
+      `;
+    }
+
+    document.getElementById("generateButton").addEventListener("click", buildSession);
+    document.getElementById("simulateButton").addEventListener("click", simulateNight);
+
+    buildSession();
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(249, 199, 79, 0.12), transparent 28%),
+    linear-gradient(180deg, #07162b 0%, #0f2747 45%, #f3e7cc 100%);
+  color: #f8f5ea;
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0;
+}
+
+a {
+  color: #f9c74f;
+}
+
+.page-shell {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 24px;
+}
+
+.top-nav {
+  align-items: center;
+  background: rgba(6, 18, 36, 0.85);
+  border: 1px solid rgba(249, 199, 79, 0.18);
+  border-radius: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding: 18px 22px;
+  position: sticky;
+  top: 16px;
+}
+
+.top-nav-links a {
+  margin-right: 14px;
+  text-decoration: none;
+}
+
+.hero-panel,
+.story-panel,
+.tableau-panel,
+.video-panel,
+.footer-panel {
+  background: rgba(6, 18, 36, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 26px;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.22);
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.hero-panel {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1.15fr 0.85fr;
+  padding: 28px;
+}
+
+.hero-copy h1 {
+  color: #fff7db;
+  font-family: "Trebuchet MS", Helvetica, sans-serif;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.04;
+  margin: 0 0 14px;
+}
+
+.hero-copy p,
+.story-panel p,
+.video-panel p,
+.footer-panel p,
+.tableau-panel p {
+  color: #dde7f4;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.hero-copy .jump-link {
+  background: #f9c74f;
+  border-radius: 999px;
+  color: #07162b;
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  margin-top: 10px;
+  padding: 12px 18px;
+  text-decoration: none;
+}
+
+.hero-image {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img,
+.story-photo {
+  border-radius: 18px;
+  display: block;
+  width: 100%;
+}
+
+.story-panel,
+.tableau-panel,
+.video-panel,
+.footer-panel {
+  padding: 26px;
+}
+
+.two-column {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detail-box {
+  background: rgba(15, 39, 71, 0.78);
+  border: 1px solid rgba(249, 199, 79, 0.14);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.detail-box h2,
+.story-panel h2,
+.tableau-panel h2,
+.video-panel h2,
+.footer-panel h2 {
+  color: #fff1bc;
+  font-family: "Trebuchet MS", Helvetica, sans-serif;
+  margin-top: 0;
+}
+
+.detail-box ol,
+.detail-box ul {
+  line-height: 1.85;
+}
+
+.iframe-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.tableau-frame,
+.youtube-frame {
+  border: 0;
+  border-radius: 18px;
+  min-height: 540px;
+  width: 100%;
+}
+
+.youtube-frame {
+  min-height: 420px;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.sky-badge {
+  background: rgba(249, 199, 79, 0.16);
+  border: 1px solid rgba(249, 199, 79, 0.24);
+  border-radius: 999px;
+  color: #fff1bc;
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+  padding: 10px 14px;
+}
+
+.return-link {
+  color: #fff7db;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 850px) {
+  .hero-panel,
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .top-nav {
+    position: static;
+  }
+
+  .tableau-frame {
+    min-height: 460px;
+  }
+
+  .youtube-frame {
+    min-height: 300px;
+  }
+}

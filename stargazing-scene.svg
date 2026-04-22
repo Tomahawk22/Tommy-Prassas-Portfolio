@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="skyTitle skyDesc">
+  <title id="skyTitle">Stylized stargazing landscape</title>
+  <desc id="skyDesc">A starry night over desert hills with a telescope and glowing constellations.</desc>
+  <defs>
+    <linearGradient id="night" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#07162b"/>
+      <stop offset="100%" stop-color="#22456d"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#7d5532"/>
+      <stop offset="100%" stop-color="#5f4025"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#night)"/>
+  <circle cx="950" cy="160" r="76" fill="#fff2b2" opacity=".95"/>
+  <circle cx="950" cy="160" r="102" fill="#fff2b2" opacity=".15"/>
+  <g fill="#fff7db">
+    <circle cx="120" cy="110" r="3"/>
+    <circle cx="180" cy="230" r="2"/>
+    <circle cx="240" cy="170" r="2.5"/>
+    <circle cx="330" cy="90" r="2"/>
+    <circle cx="420" cy="140" r="3"/>
+    <circle cx="500" cy="210" r="2"/>
+    <circle cx="620" cy="120" r="2.5"/>
+    <circle cx="760" cy="90" r="2"/>
+    <circle cx="860" cy="250" r="2"/>
+    <circle cx="1070" cy="110" r="3"/>
+    <circle cx="1090" cy="240" r="2"/>
+  </g>
+  <g stroke="#9fd3ff" stroke-width="3">
+    <line x1="180" y1="180" x2="240" y2="145"/>
+    <line x1="240" y1="145" x2="305" y2="170"/>
+    <line x1="305" y1="170" x2="360" y2="132"/>
+    <circle cx="180" cy="180" r="5" fill="#fff7db"/>
+    <circle cx="240" cy="145" r="5" fill="#fff7db"/>
+    <circle cx="305" cy="170" r="5" fill="#fff7db"/>
+    <circle cx="360" cy="132" r="5" fill="#fff7db"/>
+  </g>
+  <path d="M0 560c118-74 236-94 354-60s180 36 278-20 186-78 312-44 172 74 256 68v296H0z" fill="url(#land)"/>
+  <path d="M0 626c136-48 246-54 332-18s168 42 278-4 200-80 334-64 176 44 256 38v222H0z" fill="#b88754"/>
+  <ellipse cx="740" cy="700" rx="228" ry="44" fill="#2d1c12" opacity=".26"/>
+  <g transform="translate(655 428)">
+    <circle cx="68" cy="222" r="24" fill="#12263c"/>
+    <rect x="40" y="86" width="40" height="172" rx="18" fill="#19324d"/>
+    <path d="M72 100l86-70c12-10 29-8 39 3l18 20c10 11 9 28-2 38l-86 72c-12 10-29 8-39-3l-18-21c-10-11-9-28 2-39z" fill="#eceff4"/>
+    <path d="M92 92l108-88c6-5 16-4 21 2l16 18c5 6 4 15-2 20l-109 90c-6 5-15 4-20-2l-16-18c-5-6-4-16 2-22z" fill="#d9a44f"/>
+    <rect x="10" y="248" width="124" height="18" rx="9" transform="rotate(-12 10 248)" fill="#19324d"/>
+  </g>
+</svg>
